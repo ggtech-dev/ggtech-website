@@ -1,0 +1,352 @@
+/*
+  Phone & tablet refinements (Android, iPhone, Samsung).
+  Loaded last so it can fine-tune every page's styles.
+*/
+
+/* ---------- All devices ---------- */
+:root {
+  color-scheme: light; /* keep our colours; stops browsers forcing their own dark theme */
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* stop iPhone enlarging text in landscape */
+  text-size-adjust: 100%;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent; /* no grey flash on tap (Android/iOS) */
+}
+
+/* Consistent dropdown look on every phone */
+.cg-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.cg-form input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 48px;
+}
+
+/* Touch screens: no "stuck" hover lift after a tap */
+@media (hover: none) {
+  .service-card:hover,
+  .color-card:hover,
+  .pf-card:hover,
+  .nf-link:hover,
+  .btn:hover,
+  .floating-whatsapp:hover .fw-btn {
+    transform: none;
+  }
+
+  .hero-path:hover,
+  .hero-path-primary:hover {
+    transform: none;
+  }
+
+  .service-card:hover .icon-tile-color,
+  .color-card:hover .icon-tile-color {
+    transform: none;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  /* iPhone zooms into inputs under 16px; keep them at 16px */
+  .cg-form input,
+  .cg-form select,
+  .cg-form textarea {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .section-head p,
+  .about-copy p,
+  .career-home-head p,
+  .work-head p,
+  .contact-copy > p,
+  .cg-help p,
+  .cg-book-info > p {
+    font-size: 15.5px;
+  }
+
+  /* Hero */
+  .hero-inner {
+    padding-top: 36px;
+    padding-bottom: 48px;
+    gap: 36px;
+  }
+
+  .hero .hero-badge {
+    margin-bottom: 16px;
+  }
+
+  .hero-copy > p {
+    margin-bottom: 22px;
+  }
+
+  .hero-paths {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Path cards: icon left, text middle, arrow action below */
+  .hero-path {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    row-gap: 10px;
+    padding: 16px;
+  }
+
+  .hero-path-cta {
+    grid-column: 1 / -1;
+  }
+
+  .hero-path-text strong {
+    font-size: 17px;
+  }
+
+  .hero-visual img {
+    aspect-ratio: 4 / 3;
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .hero-chip {
+    font-size: 12.5px;
+    padding: 7px 12px 7px 7px;
+    gap: 8px;
+  }
+
+  .hero-chip-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-chip-top {
+    top: 14px;
+    left: 10px;
+  }
+
+  .hero-chip-bottom {
+    bottom: 14px;
+    right: 10px;
+  }
+
+  .hero-copy > p,
+  .cg-hero-inner > p,
+  .pf-hero p {
+    font-size: 16px;
+  }
+
+  .cg-hero-inner {
+    padding-top: 36px;
+    padding-bottom: 56px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 24px;
+  }
+
+  /* Full-width, easy-to-tap buttons */
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .career-home-head,
+  .work-head {
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  /* Compact cards: icon on the left, text on the right */
+  .audience-card,
+  .highlight-card,
+  .service-card {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 20px 18px;
+  }
+
+  .audience-card > .icon-tile,
+  .highlight-card > .icon-tile,
+  .service-card > .icon-tile {
+    grid-row: 1 / span 4;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  .audience-card > :not(.icon-tile),
+  .highlight-card > :not(.icon-tile),
+  .service-card > :not(.icon-tile) {
+    grid-column: 2;
+  }
+
+  .audience-card .audience-tag {
+    justify-self: start;
+    margin-bottom: 6px;
+  }
+
+  .audience-card h3,
+  .highlight-card h3,
+  .service-card h3 {
+    font-size: 16.5px;
+    margin-bottom: 4px;
+  }
+
+  .audience-card p,
+  .highlight-card p,
+  .service-card p {
+    font-size: 14px;
+  }
+
+  .service-card p {
+    margin-bottom: 10px;
+  }
+
+  .audience-grid,
+  .highlight-grid,
+  .services-grid {
+    gap: 14px;
+  }
+
+  /* Process: 2 x 2 grid */
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .process-step {
+    padding: 20px 16px;
+  }
+
+  .process-num {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .process-step h3 {
+    font-size: 16px;
+  }
+
+  .process-step p {
+    font-size: 13.5px;
+  }
+
+  /* About photo */
+  .about-grid {
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .about-badge {
+    right: 12px;
+    bottom: -22px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  /* Contact cards */
+  .contact-card {
+    padding: 16px 18px;
+  }
+
+  .contact-card p {
+    font-size: 16px;
+    word-break: break-word;
+  }
+
+  /* Footer: skip the long services list on phones */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+    padding: 48px 18px 36px;
+  }
+
+  .footer-grid > .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid > div:nth-child(2) {
+    display: none;
+  }
+
+  /* Service detail */
+  .sd-hero-inner {
+    padding-top: 36px;
+    padding-bottom: 56px;
+  }
+
+  .sd-body {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+
+  .sd-features li {
+    padding: 16px;
+  }
+
+  /* Booking form */
+  .cg-book {
+    gap: 32px;
+  }
+
+  .cg-form {
+    padding: 20px;
+  }
+
+  /* Our Work page */
+  .pf-hero {
+    padding: 36px 0 56px;
+  }
+}
+
+/* ---------- Very small phones (320px) ---------- */
+@media (max-width: 360px) {
+  .brand-text small {
+    display: none;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+}
+
+/* Leave room at the very bottom so the floating chat button never covers the footer text */
+@media (max-width: 600px) {
+  .footer-bottom-inner {
+    padding-bottom: 96px;
+  }
+}

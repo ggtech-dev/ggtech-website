@@ -1,6 +1,7 @@
 const servicesData = [
   {
     id: 'website-design',
+    colors: ['#2563eb', '#60a5fa'],
     title: 'Website Design & Development',
     shortDesc: 'We create modern, responsive, and SEO-friendly websites that help businesses establish a strong online presence.',
     image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1600&q=80',
@@ -15,6 +16,7 @@ const servicesData = [
   },
   {
     id: 'custom-software',
+    colors: ['#7c3aed', '#a78bfa'],
     title: 'Custom Software Development',
     shortDesc: 'We develop custom software solutions tailored to your business requirements, improving productivity and efficiency.',
     image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80',
@@ -29,6 +31,7 @@ const servicesData = [
   },
   {
     id: 'business-management',
+    colors: ['#059669', '#34d399'],
     title: 'Business Management Software',
     shortDesc: 'Complete ERP, CRM, inventory, billing, and employee management systems for small and medium businesses.',
     image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80',
@@ -43,6 +46,7 @@ const servicesData = [
   },
   {
     id: 'ecommerce',
+    colors: ['#ea580c', '#fb923c'],
     title: 'E-Commerce Development',
     shortDesc: 'Build secure online stores with payment gateway integration, product management, and order tracking.',
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80',
@@ -57,6 +61,7 @@ const servicesData = [
   },
   {
     id: 'mobile-app',
+    colors: ['#db2777', '#f472b6'],
     title: 'Mobile App Development',
     shortDesc: 'Android and iOS applications designed to help businesses connect with customers anytime, anywhere.',
     image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1600&q=80',
@@ -71,6 +76,7 @@ const servicesData = [
   },
   {
     id: 'cloud-web',
+    colors: ['#0891b2', '#22d3ee'],
     title: 'Cloud & Web Application Development',
     shortDesc: 'Scalable web applications using modern technologies for startups and growing enterprises.',
     image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80',
@@ -85,6 +91,7 @@ const servicesData = [
   },
   {
     id: 'maintenance-support',
+    colors: ['#d97706', '#fbbf24'],
     title: 'Software Maintenance & Support',
     shortDesc: 'We provide regular updates, bug fixes, performance improvements, and technical support after deployment.',
     image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80',
@@ -99,6 +106,7 @@ const servicesData = [
   },
   {
     id: 'it-consulting',
+    colors: ['#4f46e5', '#818cf8'],
     title: 'IT Consulting & Digital Solutions',
     shortDesc: 'Expert guidance to help businesses choose the right technology and digital solutions for long-term growth.',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80',

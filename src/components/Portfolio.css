@@ -1,0 +1,78 @@
+.pf-hero {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+  color: #fff;
+  padding: 56px 0 80px;
+}
+
+.pf-hero-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.pf-hero h1 {
+  color: #fff;
+  font-size: clamp(34px, 4.6vw, 54px);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.pf-hero p {
+  font-size: 18px;
+  color: #c3cfe2;
+  max-width: 580px;
+}
+
+.pf-count {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.pf-count strong {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: #9cc2ff;
+}
+
+.pf-count span {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #c3cfe2;
+}
+
+.pf-cta {
+  margin-top: 64px;
+  text-align: center;
+}
+
+.pf-cta h3 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.pf-cta p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.pf-cta .hero-actions {
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .pf-hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

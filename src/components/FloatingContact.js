@@ -1,24 +1,24 @@
-import React, { useState } from 'react';
+import React from 'react';
+import Icon from './Icon';
+import siteConfig from '../data/siteConfig';
 import './FloatingContact.css';
 
+// One-tap green WhatsApp button: opens a chat with our number
+// (WhatsApp app on phones, WhatsApp Web/Desktop on computers).
 function FloatingContact() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const toggleOpen = () => setIsOpen(!isOpen);
-
   return (
-    <div className="floating-contact">
-      {isOpen && (
-        <div className="fc-options">
-          <a href="tel:+918367439727" className="fc-btn fc-call" title="Call Us">📞</a>
-          <a href="https://wa.me/918367439727" target="_blank" rel="noopener noreferrer" className="fc-btn fc-whatsapp" title="WhatsApp">💬</a>
-          <a href="mailto:gouravmacha@gmail.com" className="fc-btn fc-email" title="Email Us">✉️</a>
-        </div>
-      )}
-      <button className={isOpen ? "fc-main-btn fc-open" : "fc-main-btn"} onClick={toggleOpen}>
-        {isOpen ? "X" : "Chat"}
-      </button>
-    </div>
+    <a
+      href={siteConfig.whatsappChatHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="floating-whatsapp"
+      aria-label="Chat with us on WhatsApp"
+    >
+      <span className="fw-label">Chat with us</span>
+      <span className="fw-btn">
+        <Icon name="whatsapp" size={30} />
+      </span>
+    </a>
   );
 }
 

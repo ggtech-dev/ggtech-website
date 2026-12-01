@@ -1,102 +1,86 @@
-.floating-contact {
+.floating-whatsapp {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
+  right: 24px;
+  bottom: 24px;
   z-index: 999;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  text-decoration: none;
 }
 
-.fc-main-btn {
+.fw-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  border: none;
-  background: linear-gradient(135deg, #4a90e2, #357ab8);
-  color: white;
-  font-size: 26px;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
-  transition: 0.3s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.fc-main-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 20px rgba(74, 144, 226, 0.5);
-}
-
-.fc-main-btn.fc-open {
-  background: linear-gradient(135deg, #d93025, #a8271b);
-}
-
-.fc-options {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  animation: fadeInUp 0.3s ease;
-}
-
-.fc-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: 0.3s;
-}
-
-.fc-btn:hover {
-  transform: scale(1.1);
-}
-
-.fc-call {
-  background: #4a90e2;
-}
-
-.fc-whatsapp {
   background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s, background 0.2s;
 }
 
-.fc-email {
-  background: #d93025;
+/* Soft pulse ring to draw the eye */
+.fw-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: fwPulse 2.4s ease-out infinite;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+.floating-whatsapp:hover .fw-btn {
+  background: #1ebe5a;
+  transform: scale(1.06);
+}
+
+/* "Chat with us" label (desktop only) */
+.fw-label {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+  white-space: nowrap;
+}
+
+@keyframes fwPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-btn::before {
+    animation: none;
+    display: none;
+  }
+}
+
+@media (max-width: 600px), (hover: none) {
+  .fw-label {
+    display: none;
   }
 }
 
 @media (max-width: 480px) {
-  .floating-contact {
-    bottom: 20px;
-    right: 20px;
+  .floating-whatsapp {
+    right: 16px;
+    bottom: 16px;
   }
 
-  .fc-main-btn {
-    width: 52px;
-    height: 52px;
-    font-size: 22px;
-  }
-
-  .fc-btn {
-    width: 44px;
-    height: 44px;
-    font-size: 18px;
+  .fw-btn {
+    width: 56px;
+    height: 56px;
   }
 }
